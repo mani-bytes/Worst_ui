@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<!-- BAD PRACTICE: No lang attribute on html element
+     BREAKS: Accessibility (WCAG 3.1.1 — Language of Page) -->
+<html>
+<head>
+  <!-- BAD PRACTICE: No charset meta tag — encoding issues possible
+       BREAKS: Internationalization, character display -->
+  <!-- BAD PRACTICE: Viewport meta missing — breaks mobile layout
+       BREAKS: Responsive design, mobile usability -->
+  <!-- BAD PRACTICE: Title contains a typo ("FLIGTS") and uses ALL CAPS marketing spam
+       BREAKS: Professionalism, SEO, tab readability -->
+  <title>FlyNow Booking — BEST FLIGTS CHEAPEST!!!</title>
+
+  <!-- BAD PRACTICE: Stylesheet linked with a deliberately wrong media attribute
+       so it loads in all media but is hinted as "print only" — confuses devs
+       BREAKS: Developer clarity, media separation -->
+  <link rel="stylesheet" href="style.css" media="all">
+
+  <!-- BAD PRACTICE: Inline <style> mixed with external stylesheet — source confusion
+       BREAKS: Separation of concerns, maintainability -->
+  <style>
+    /* BAD PRACTICE: Inline style block overrides external sheet unpredictably
+       BREAKS: CSS specificity, maintainability */
+    body { background-color: #00ff00 !important; }
+
+    /* BAD PRACTICE: ::selection colour is invisible (same fg/bg)
+       BREAKS: Selection visibility, text readability */
+    ::selection { background: #00ff00; color: #00ff00; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HEADER
+       BAD PRACTICE: Header contains logo, nav, marquee, AND
+       a form — completely overloaded single element.
+       BREAKS: Information architecture, proximity, hierarchy
+       ═══════════════════════════════════════════════════════ -->
+  <header>
+    <!-- BAD PRACTICE: Logo is a tilted, hard-to-read creepy font
+         BREAKS: Brand recognition, legibility -->
+    <div class="logo">✈ FlyNow!</div>
+
+    <!-- BAD PRACTICE: "BOOK NOW" link in the header goes to Wikipedia
+         BREAKS: Navigation honesty, user flow -->
+    <a href="https://en.wikipedia.org/wiki/Flight" style="color:#00ffff;font-size:40px;font-family:'Pacifico',cursive;">
+      BOOK NOW!!
+    </a>
+
+    <!-- BAD PRACTICE: Navigation placed INSIDE the header with inline styles
+         BREAKS: Structural separation, semantic HTML -->
+    <nav>
+      <!-- BAD PRACTICE: Nav links have no visual affordance (look like plain text)
+           BREAKS: Signifiers, affordance -->
+      <a href="#booking-form">HOME</a>
+      <a href="#results-section">FLIGHTS</a>
+      <!-- BAD PRACTICE: "Contact" link triggers a JavaScript alert instead of navigating
+           BREAKS: Expected navigation behavior -->
+      <a href="#" onclick="alert('📞 Our phone number is: 555-CHAOS. We never answer.')">CONTACT</a>
+      <!-- BAD PRACTICE: "Help" link opens a popup with unhelpful content
+           BREAKS: Help & documentation (Nielsen #10) -->
+      <a href="#" onclick="alert('❓ HELP: We cannot help you. Good luck.')">HELP</a>
+      <!-- BAD PRACTICE: "About" navigates to a completely unrelated page
+           BREAKS: Information architecture, trust -->
+      <a href="https://www.google.com">ABOUT US</a>
+    </nav>
+  </header>
+
+  <!-- BAD PRACTICE: Marquee ticker placed right after header (middle of page)
+       BREAKS: Proximity — should be top or bottom, not interrupting content flow
+       Also: marquee element is deprecated in HTML5
+       BREAKS: Semantic HTML, standards compliance -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      ✈ CHEAP FLIGHTS FROM $9999 ✈ &nbsp;&nbsp;&nbsp;
+      🔥 ONLY 0 SEATS LEFT ON ALL FLIGHTS 🔥 &nbsp;&nbsp;&nbsp;
+      ⚠️ WARNING: PRICES INCREASE EVERY 3 SECONDS ⚠️ &nbsp;&nbsp;&nbsp;
+      💀 BOOKING FEE: $500 (NON-REFUNDABLE) 💀 &nbsp;&nbsp;&nbsp;
+      🎉 CONGRATULATIONS! YOU'VE ALREADY WON NOTHING 🎉 &nbsp;&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <!-- BAD PRACTICE: Blinking notice uses red background — same as error states
+       BREAKS: Color semantics — red should mean danger/error, not announcements -->
+  <div class="blink-notice">
+    ⚠️ PRICES CHANGE EVERY TIME YOU BLINK ⚠️ — Reserve NOW or REGRET FOREVER
+  </div>
+
+  <!-- BAD PRACTICE: Floating decorative airplane emoji image overlaps form content
+       BREAKS: Layering, interaction reachability, cognitive load -->
+  <div class="floating-img" style="font-size:80px;">✈️</div>
+
+  <div class="main-container">
+
+    <!-- BAD PRACTICE: Overlapping promo box sits ON TOP of the booking form
+         BREAKS: Proximity, readability, layering (z-index abuse) -->
+    <div class="overlap-box">🔥 HOT DEAL! Fly Anywhere for $1* <br><small style="font-size:6px">*$4998 fees apply</small></div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         STEP INDICATOR
+         BAD PRACTICE: Steps shown in wrong order (3 → 1 → 4 → 2)
+         BREAKS: Information architecture, progress visibility
+         ═══════════════════════════════════════════════════════ -->
+    <!-- BAD PRACTICE: "Step" labels use random fonts and sizes
+         BREAKS: Visual hierarchy consistency -->
+    <div style="display:flex; gap:0; margin-top:60px; padding-left:10px;">
+      <span class="section-title-3" style="margin-right:80px;">STEP 3</span>
+      <span class="section-title-1" style="margin-right:5px; font-size:12px;">STEP 1</span>
+      <span class="section-title-5" style="margin-right:50px;">STEP 4</span>
+      <span class="section-title-2">STEP 2</span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         BOOKING FORM (rotated card)
+         BREAKS: Alignment, proximity, form conventions
+         ═══════════════════════════════════════════════════════ -->
+    <div class="booking-card">
+      <!-- BAD PRACTICE: Form title in a different font from everything else
+           BREAKS: Typographic consistency -->
+      <h1 class="section-title-4">
+        🛫 BOOK UR FLIGT NOW (plz)
+      </h1>
+
+      <!-- BAD PRACTICE: Progress bar shown before the user has done anything
+           BREAKS: False system status (Nielsen #1) -->
+      <div id="progress-section" style="display:block;">
+        <p style="font-family:'Pacifico',cursive; font-size:10px; color:#0000ff;">
+          Loading your personalized non-experience...
+        </p>
+        <div class="progress-container">
+          <!-- BAD PRACTICE: Progress bar animates backwards — goes from ~90% to ~10% repeatedly
+               BREAKS: Accurate progress feedback -->
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+
+      <form id="booking-form" autocomplete="off">
+
+        <!-- BAD PRACTICE: Label is BELOW its input (reversed label placement)
+             BREAKS: Form convention, proximity (Gestalt) -->
+        <div class="form-row">
+          <!-- BAD PRACTICE: Input has placeholder that says "DO NOT TYPE HERE"
+               BREAKS: Placeholder guidance, affordance -->
+          <input type="text" id="from-city" placeholder="DO NOT TYPE HERE" style="float:none; width:60%;">
+          <!-- BAD PRACTICE: Label placed BELOW input — not above/beside
+               BREAKS: Proximity, form scanning convention -->
+          <label for="from-city">
+            <span class="required-marker">🐛</span> FROM (City or Disappointment)
+          </label>
+        </div>
+
+        <!-- BAD PRACTICE: "Swap" button between From/To fields is styled to look disabled
+             BREAKS: Affordance, discoverability -->
+        <div style="text-align:right; margin-right:40%; font-size:9px; color:#888; cursor:not-allowed;">
+          ⇅ swap (broken)
+        </div>
+
+        <div class="form-row">
+          <input type="text" id="to-city" placeholder="DESTINATION (or not)" style="float:none; width:60%;">
+          <label for="to-city">TO (City or Regret)</label>
+        </div>
+
+        <!-- BAD PRACTICE: Date field defaults to yesterday (always invalid)
+             Script sets this — see script.js
+             BREAKS: Error prevention, sensible defaults -->
+        <div class="form-row">
+          <input type="date" id="travel-date" style="float:none; width:60%;">
+          <!-- BAD PRACTICE: Label says "Departure" in a tiny font after the input
+               BREAKS: Label placement, scanability -->
+          <label for="travel-date" style="font-size:6px;">DEPARTURE DATE (we ignore this)</label>
+        </div>
+
+        <div class="form-row">
+          <!-- BAD PRACTICE: Return date field is labelled "DEPARTURE DATE" (duplicate label)
+               BREAKS: Accurate labeling, form comprehension -->
+          <input type="date" id="return-date" style="float:none; width:60%;">
+          <label for="return-date">DEPARTURE DATE (return? who knows)</label>
+        </div>
+
+        <div class="form-row">
+          <!-- BAD PRACTICE: Passenger count inverts on keypress (see script.js)
+               BREAKS: Input predictability, data entry -->
+          <input type="number" id="passengers" value="1" min="-99" max="9999" style="float:none; width:60%;">
+          <label for="passengers">NUMBER OF PASSENGERS (will be negated)</label>
+        </div>
+
+        <!-- BAD PRACTICE: Cabin class dropdown has absurd, unusable options
+             BREAKS: Option clarity, realistic choices -->
+        <div class="form-row">
+          <select id="cabin-class" style="float:none; width:62%;">
+            <!-- BAD PRACTICE: First option is blank/prompt but is also a valid submission value
+                 BREAKS: Form validation, clear default -->
+            <option value="">-- SELECT CABIN --</option>
+            <option value="torture">Cattle Class (Standing Room Only)</option>
+            <option value="bad">Economy (Seat may or may not exist)</option>
+            <option value="worse">Premium Economy (Same as Economy, $800 more)</option>
+            <option value="joke">Business Class (Sold Out Since 1987)</option>
+            <option value="myth">First Class (This option does nothing)</option>
+          </select>
+          <label for="cabin-class">CABIN CLASS (all the same anyway)</label>
+        </div>
+
+        <!-- BAD PRACTICE: Checkbox consent is pre-checked and in tiny font
+             BREAKS: Deceptive consent pattern, GDPR, user autonomy -->
+        <div style="padding:5px 10px;">
+          <input type="checkbox" id="agree" checked style="transform:scale(0.3);">
+          <label for="agree" style="font-size:5px; animation:none; display:inline;">
+            I agree to the
+            <!-- BAD PRACTICE: T&C link opens a popup instead of a proper page
+                 BREAKS: Transparency, legal clarity -->
+            <a href="#" onclick="alert('Terms: 1. You pay. 2. We take it. 3. No refunds. 4. We might sell your data to martians.')" style="color:#ff00ff;">
+              Terms &amp; Conditions
+            </a>
+            and acknowledge that this booking system is designed to fail.
+          </label>
+        </div>
+
+        <!-- BAD PRACTICE: "Search Flights" button is obscured by the overlap-box
+             and is not the primary visual element despite being the main action
+             BREAKS: CTA prominence, visual hierarchy -->
+        <div style="text-align:center; margin-top:20px;">
+          <!-- BAD PRACTICE: Search button styled as a dull grey secondary button
+               BREAKS: Primary action emphasis -->
+          <button type="button" id="btn-search"
+            style="background:#aaaaaa; color:#ffffff; font-size:12px; padding:5px 10px; border:none; font-family:'Comic Neue',cursive; cursor:pointer;">
+            Search Flights (results may vary from input)
+          </button>
+        </div>
+
+      </form><!-- /booking-form -->
+
+      <!-- BAD PRACTICE: Navigation buttons placed INSIDE the form card
+           BREAKS: Proximity — nav actions separated from form actions -->
+      <div style="margin-top:30px;">
+        <!-- BAD PRACTICE: BACK and NEXT buttons look identical (same color/size)
+             Also labels may be randomly swapped by JavaScript
+             BREAKS: Visual differentiation, primary vs secondary action hierarchy -->
+        <button class="btn-back" id="btn-back">BACK</button>
+        <button class="btn-next" id="btn-next">NEXT</button>
+      </div>
+
+      <!-- BAD PRACTICE: Real submit is tiny, grey, and moves around (JS)
+           BREAKS: Primary action visibility, Fitts's Law -->
+      <button class="btn-real-submit" id="btn-real-submit">submit?</button>
+
+    </div><!-- /booking-card -->
+
+    <!-- ═══════════════════════════════════════════════════════
+         FAKE URGENCY SECTION
+         BAD PRACTICE: Fake countdown creates false urgency
+         BREAKS: Honest UX, trust, dark patterns
+         ═══════════════════════════════════════════════════════ -->
+    <div style="background:#ff0000; color:#ffff00; padding:10px; margin-top:20px; font-family:'Orbitron',monospace; font-size:20px; text-align:center; border:5px dashed #00ff00;">
+      <!-- BAD PRACTICE: Urgency timer resets every 10 minutes (see script.js)
+           BREAKS: Honest pricing/availability communication -->
+      ⏰ SEATS EXPIRING IN: <span id="countdown-timer" style="font-size:40px;">10:00</span>
+      <br>
+      <small style="font-size:8px; color:#ff00ff;">(Timer resets. It's fake. But still — HURRY!)</small>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         FLIGHT RESULTS
+         BAD PRACTICE: Results shown before any search is done
+         BREAKS: Progressive disclosure, system honesty
+         ═══════════════════════════════════════════════════════ -->
+    <div id="results-section" style="display:none;">
+      <!-- BAD PRACTICE: Results section title uses a completely different style
+           BREAKS: Typographic consistency -->
+      <h2 class="section-title-5">💀 SEARCH RESULTS (RANDOM) 💀</h2>
+
+      <!-- BAD PRACTICE: "Sort by" dropdown changes nothing
+           BREAKS: Control affordance, feedback -->
+      <div style="margin:5px; font-size:8px;">
+        Sort by:
+        <select onchange="alert('Sorting is not implemented. Results stay random.')">
+          <option>Price (low to high)</option>
+          <option>Price (high to low)</option>
+          <option>Duration (shorter)</option>
+          <option>Chaos (random)</option>
+        </select>
+        &nbsp;
+        <!-- BAD PRACTICE: Filter button is styled as a link and does nothing
+             BREAKS: Affordance, interactive feedback -->
+        <a href="#" style="font-size:6px; color:#888;" onclick="return false;">Filter (disabled)</a>
+      </div>
+
+      <div class="flight-results" id="flights-container">
+        <!-- Flight cards injected by JavaScript -->
+      </div>
+
+      <!-- BAD PRACTICE: Large flashy CTA placed BEFORE the action it describes
+           BREAKS: Visual hierarchy, information flow -->
+      <div style="text-align:center; margin:20px 0;">
+        <!-- BAD PRACTICE: Big CANCEL button submits; it says CANCEL but means CONFIRM
+             BREAKS: Label clarity, error prevention, mental model -->
+        <button class="btn-fake-big" id="btn-fake-big">
+          ❌ CANCEL BOOKING
+        </button>
+        <br>
+        <!-- BAD PRACTICE: Confirm button is red (danger color) for a positive action
+             BREAKS: Color semantics — red = stop/error, green = go/confirm -->
+        <button class="btn-confirm-red" id="btn-confirm-red">
+          ✅ CONFIRM (goes to Wikipedia)
+        </button>
+        <br>
+        <!-- BAD PRACTICE: Tooltip trigger is misplaced and tooltip appears elsewhere on page
+             BREAKS: Proximity (Gestalt), tooltip conventions -->
+        <span class="confusing-tooltip" style="font-size:10px; cursor:help;">
+          ℹ️ What do these buttons do?
+          <span class="tip">The wrong thing. Always the wrong thing.</span>
+        </span>
+      </div>
+
+    </div><!-- /results-section -->
+
+    <!-- ═══════════════════════════════════════════════════════
+         SEAT SELECTION
+         BAD PRACTICE: Seat map shown before flight selection
+         BREAKS: Progressive disclosure, step-by-step flow
+         ═══════════════════════════════════════════════════════ -->
+    <div style="margin-top:30px;">
+      <h2 class="section-title-3">Choose Your Seat (we'll ignore this)</h2>
+      <!-- BAD PRACTICE: Legend uses colors that don't match the seat colors
+           BREAKS: Legend accuracy, color coding -->
+      <div style="font-size:8px; margin-bottom:4px; font-family:'Comic Neue',cursive;">
+        <span style="background:#0000ff; color:#fff; padding:2px;">■</span> Available &nbsp;
+        <span style="background:#ff0000; color:#fff; padding:2px;">■</span> Taken &nbsp;
+        <span style="background:#00ff00; color:#fff; padding:2px;">■</span> Selected &nbsp;
+        <!-- BAD PRACTICE: Legend has a 4th item not present in the seat map
+             BREAKS: Legend accuracy, user trust -->
+        <span style="background:#ff00ff; color:#fff; padding:2px;">■</span> Ghost Seat (do not click)
+      </div>
+
+      <!-- BAD PRACTICE: Seat map is offset with margin-left:200px — not centered
+           BREAKS: Alignment, Gestalt proximity -->
+      <div class="seat-map">
+        <!-- BAD PRACTICE: Seat labels are invisible (same color as background)
+             BREAKS: Text contrast, label visibility -->
+        <!-- Row 1 -->
+        <div class="seat" title="1A">1A</div>
+        <div class="seat" title="1B">1B</div>
+        <div class="seat" title="1C">1C</div>
+        <!-- BAD PRACTICE: Aisle gap not indicated — no spatial mapping
+             BREAKS: Spatial correspondence, mental model of aircraft -->
+        <div class="seat" title="1D">1D</div>
+        <div class="seat" title="1E">1E</div>
+        <div class="seat" title="1F">1F</div>
+        <!-- Row 2 -->
+        <div class="seat" title="2A">2A</div>
+        <div class="seat" title="2B">2B</div>
+        <div class="seat" title="2C">2C</div>
+        <div class="seat" title="2D">2D</div>
+        <div class="seat" title="2E">2E</div>
+        <div class="seat" title="2F">2F</div>
+        <!-- Row 3 -->
+        <div class="seat" title="3A">3A</div>
+        <div class="seat" title="3B">3B</div>
+        <!-- BAD PRACTICE: One seat in the middle is mysteriously missing — no explanation
+             BREAKS: Spatial mapping, information completeness -->
+        <div class="seat" title="3D">3D</div>
+        <div class="seat" title="3E">3E</div>
+        <div class="seat" title="3F">3F</div>
+        <!-- Row 4 — labelled out of order -->
+        <div class="seat" title="4F">4F</div>
+        <div class="seat" title="4A">4A</div>
+        <div class="seat" title="4E">4E</div>
+        <div class="seat" title="4B">4B</div>
+        <div class="seat" title="4D">4D</div>
+        <div class="seat" title="4C">4C</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         FAQ — SPINNING SECTION
+         BAD PRACTICE: FAQ content placed in a slowly rotating div
+         BREAKS: Readability, disorientation, WCAG 2.3
+         ═══════════════════════════════════════════════════════ -->
+    <div style="margin-top:50px;">
+      <h2 class="section-title-1" style="text-align:right;">Frequently Avoided Questions</h2>
+      <!-- BAD PRACTICE: FAQ section rotates continuously — impossible to read
+           BREAKS: Readability, spatial stability, accessibility -->
+      <div class="spinning-section">
+        <p><strong>Q: Can I get a refund?</strong><br>A: No.</p>
+        <p><strong>Q: Is this site safe?</strong><br>A: Absolutely not.</p>
+        <p><strong>Q: Why is everything flashing?</strong><br>A: Art.</p>
+        <p><strong>Q: How do I contact support?</strong><br>A: You can't.</p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         PAYMENT SECTION
+         BAD PRACTICE: Payment section appears before flight/seat confirmed
+         BREAKS: Checkout flow, progressive disclosure
+         ═══════════════════════════════════════════════════════ -->
+    <div style="margin-top:40px; background:#ff00ff; padding:15px; border:5px solid #ffff00;">
+      <h2 class="section-title-2">💳 Payment (we take all currencies and give back none)</h2>
+
+      <!-- BAD PRACTICE: Credit card field has autocomplete="off" and a confusing placeholder
+           BREAKS: Form usability, browser autofill support -->
+      <input type="text" placeholder="CARD NUMBER (16 digits or your social security number)"
+             autocomplete="off"
+             style="width:80%; font-size:12px; background:#000; color:#00ff00; border:3px solid #ff0000; padding:5px; font-family:'Orbitron',monospace; cursor:crosshair;">
+      <!-- BAD PRACTICE: Label below input again, and in tiny text
+           BREAKS: Form convention, proximity -->
+      <label style="font-size:6px; animation:none;">Your Card Number (or just type anything, we'll charge it)</label>
+
+      <br><br>
+      <!-- BAD PRACTICE: CVV field is huge and labeled "SECRET CODE" — scary and unclear
+           BREAKS: Field labeling, security perception -->
+      <input type="text" maxlength="3" placeholder="SECRET CODE"
+             style="width:10%; font-size:30px; background:#ff0000; color:#ffff00; border:none; text-align:center; font-family:'Creepster',cursive;">
+      <label style="font-size:5px; animation:none;">SECRET CODE (CVV, probably)</label>
+
+      <br><br>
+      <!-- BAD PRACTICE: Expiry date labeled as "BEST BEFORE" — food packaging language
+           BREAKS: Domain-appropriate labeling, clarity -->
+      <input type="text" placeholder="MM/YY" maxlength="5"
+             style="width:15%; background:#ffff00; border:2px dashed #ff00ff; font-size:18px; font-family:'Pacifico',cursive;">
+      <label style="font-size:6px; animation:none;">BEST BEFORE (expiry date)</label>
+
+      <br><br>
+      <!-- BAD PRACTICE: Pay button does nothing but change to a "PROCESSING..." state forever
+           BREAKS: Feedback, task completion, loading states -->
+      <button onclick="this.textContent='PROCESSING... (forever)'; this.style.background='#888'; this.disabled=true;"
+              style="background:#00ff00; color:#ff0000; font-size:24px; padding:10px 30px; border:5px solid #0000ff; font-family:'Orbitron',monospace; cursor:pointer; display:block; margin:10px auto;">
+        💸 PAY NOW (CANNOT BE UNDONE)
+      </button>
+
+      <!-- BAD PRACTICE: Total price shown in tiny greyed-out text after the pay button
+           BREAKS: Price transparency, visual hierarchy (price should be prominent) -->
+      <p style="font-size:6px; color:rgba(255,255,255,0.3); text-align:right; font-family:'Comic Neue',cursive;">
+        Total: $????.?? (calculated after payment) + $500 booking fee + $200 UI surcharge + taxes
+      </p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         TESTIMONIALS
+         BAD PRACTICE: Fake testimonials with impossible claims
+         BREAKS: Honesty, user trust
+         ═══════════════════════════════════════════════════════ -->
+    <div style="margin-top:30px; padding:10px;">
+      <h2 class="section-title-5">What Our Survivors Say</h2>
+
+      <!-- BAD PRACTICE: Testimonial cards use 3 different layouts — no consistency
+           BREAKS: Layout consistency, visual grouping -->
+      <blockquote style="background:#ff6600; color:#0000ff; font-family:'Satisfy',cursive; font-size:24px; padding:10px; transform:rotate(4deg); border:none;">
+        "I tried to book a flight and accidentally donated my kidney. 10/10."
+        <br><cite style="font-size:8px;">— Dave G., Earth</cite>
+      </blockquote>
+
+      <blockquote style="background:#00ffff; color:#ff0000; font-family:'Creepster',cursive; font-size:14px; padding:20px; transform:rotate(-6deg); margin-left:200px; border:none;">
+        "The UI was so bad I cried tears of pure joy. My screen melted. Still no refund."
+        <br><cite style="font-size:30px;">— Anonymous</cite>
+      </blockquote>
+
+      <blockquote style="background:#6600ff; color:#ffff00; font-family:'Press Start 2P',monospace; font-size:9px; padding:5px; border:none;">
+        "I booked a flight to Paris but arrived on the Moon. The legroom was great."
+        <br><cite style="font-size:6px;">— M. Jetsetter, Mars</cite>
+      </blockquote>
+    </div>
+
+  </div><!-- /main-container -->
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+       BAD PRACTICE: Footer text is invisible (same color as bg)
+       and contains legal disclaimers in 5pt font
+       BREAKS: Accessibility, text contrast, information clarity
+       ═══════════════════════════════════════════════════════ -->
+  <footer>
+    <!-- BAD PRACTICE: Footer links have no visual differentiation from body text
+         BREAKS: Link affordance, navigation clarity -->
+    <a href="#" style="color:#00ff00; font-size:5px;">Privacy Policy</a> |
+    <a href="#" style="color:#00ff00; font-size:5px;">Terms</a> |
+    <a href="#" style="color:#00ff00; font-size:5px;">Refund Policy (lol)</a> |
+    <a href="#" style="color:#00ff00; font-size:5px;">Careers (we're not hiring)</a>
+    <br>
+    <!-- BAD PRACTICE: Legal text invisible on background — intentionally hidden
+         BREAKS: Transparency, accessibility, WCAG contrast requirements -->
+    <p style="font-size:4px; color:#00ff00; line-height:1;">
+      © 2026 FlyNow Inc. All rights reserved. By using this website you agree to be charged for
+      things you didn't select, consent to our 500-page terms, waive all legal rights, and agree
+      that any flight booked may or may not depart. Prices shown are aspirational. Routes shown
+      are fictional. This is an intentionally bad UI demo. No real flights were harmed.
+      FlyNow™ is not responsible for confusion, nausea, motion sickness caused by page animations,
+      epileptic seizures triggered by flashing elements, or existential despair caused by our UX.
+    </p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════
+       RANDOM POPUP / MODAL
+       BAD PRACTICE: Popup appears on load and interrupts workflow
+       BREAKS: User autonomy, task completion, distraction
+       ═══════════════════════════════════════════════════════ -->
+  <div class="popup-overlay hidden" id="popup-overlay">
+    <div class="popup-box">
+      <!-- BAD PRACTICE: Popup title is styled in a horror-movie font — tone mismatch
+           BREAKS: Tone of voice, brand consistency -->
+      <div style="font-family:'Creepster',cursive; font-size:40px; color:#0000ff;">⚠️ ATTENTION ⚠️</div>
+      <p id="popup-message">Loading chaos...</p>
+
+      <!-- BAD PRACTICE: Fake close button labeled "ACCEPT ALL COOKIES & AGREE"
+           actually triggers another popup (see script.js)
+           BREAKS: Deceptive pattern (dark pattern), honest consent -->
+      <button class="popup-close-fake" id="popup-close-fake">
+        ACCEPT ALL COOKIES &amp; AGREE TO EVERYTHING
+      </button>
+
+      <!-- BAD PRACTICE: Real dismiss styled as a tiny grey link — very hard to find
+           BREAKS: Discoverability of exit, user control and freedom -->
+      <button class="popup-close-real" id="popup-close-real">
+        no thanks (closes for real but costs $1)
+      </button>
+    </div>
+  </div>
+
+  <!-- BAD PRACTICE: Script loaded in <head> via a second link AND at bottom — double load
+       Here we load it correctly at bottom but the comment above references a head load
+       BREAKS: Performance, load order predictability -->
+  <script src="script.js"></script>
+
+</body>
+</html>
