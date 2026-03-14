@@ -1,0 +1,649 @@
+/* ============================================================
+   WORST UI — style.css
+   Every section is labeled with the UI/UX principle it breaks.
+   ============================================================ */
+
+/* BAD PRACTICE: Importing 8 wildly different Google Fonts at once
+   BREAKS: Consistency, readability, brand identity */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue&family=Creepster&family=Orbitron&family=Pacifico&family=Press+Start+2P&family=Rubik+Bubbles&family=Satisfy&family=Unlock&display=swap');
+
+/* BAD PRACTICE: Setting a neon-green background that clashes with all content
+   BREAKS: Color theory — background/foreground contrast ratio is illegible */
+body {
+  background-color: #00ff00;
+  /* BAD PRACTICE: Tiny base font makes everything hard to read
+     BREAKS: Accessibility (WCAG minimum 16px body text) */
+  font-size: 9px;
+  /* BAD PRACTICE: Cursor replaced with crosshair — totally unexpected
+     BREAKS: Affordance, user expectation */
+  cursor: crosshair;
+  /* BAD PRACTICE: No margin/padding reset, default browser styles collide */
+  overflow-x: hidden;
+  /* BAD PRACTICE: Comic Sans–adjacent font as body default
+     BREAKS: Professional tone, readability */
+  font-family: 'Comic Neue', cursive;
+}
+
+/* BAD PRACTICE: Scrollbar turned hot-pink — distracting
+   BREAKS: Aesthetic integrity */
+::-webkit-scrollbar { width: 20px; background: hotpink; }
+::-webkit-scrollbar-thumb { background: #ff00ff; border-radius: 0; }
+
+/* ── HEADER ─────────────────────────────────────────────────
+   BREAKS: Visual hierarchy, color contrast, alignment        */
+header {
+  /* BAD PRACTICE: Clashing neon red background on neon green page
+     BREAKS: Color theory — analogous/complementary harmony */
+  background: #ff0000;
+  /* BAD PRACTICE: Text the same neon yellow as the page highlights
+     BREAKS: Contrast (fails WCAG AA) */
+  color: #ffff00;
+  /* BAD PRACTICE: 3 different font sizes in one header
+     BREAKS: Visual hierarchy consistency */
+  font-size: 42px;
+  /* BAD PRACTICE: Header text in a sci-fi font, rest of page is Comic Sans
+     BREAKS: Font pairing, brand consistency */
+  font-family: 'Orbitron', monospace;
+  text-align: right; /* BAD PRACTICE: Header text right-aligned instead of centered/left
+                        BREAKS: F-pattern reading, alignment convention */
+  padding: 5px 80px 5px 5px;
+  /* BAD PRACTICE: Flashing animation on the header — epilepsy risk
+     BREAKS: Accessibility, WCAG 2.3.1 (Three Flashes) */
+  animation: flashColors 0.3s infinite;
+  position: relative;
+  z-index: 1;
+  text-shadow: 4px 4px 0 #0000ff, -4px -4px 0 #ff00ff; /* ugly shadows */
+}
+
+/* BAD PRACTICE: Logo uses a completely different font from the header
+   BREAKS: Brand consistency */
+.logo {
+  font-family: 'Creepster', cursive;
+  font-size: 60px;
+  color: #00ffff;
+  display: inline-block;
+  /* BAD PRACTICE: Logo floated right while nav floated right too — overlap
+     BREAKS: Alignment, proximity */
+  float: left;
+  transform: rotate(-15deg); /* BAD PRACTICE: Tilted logo — hard to read */
+  margin-top: -10px;
+}
+
+/* BAD PRACTICE: Navigation hidden at the bottom-right and tiny
+   BREAKS: Discoverability, Fitts's Law (tiny touch targets) */
+nav {
+  position: fixed;
+  bottom: 5px;
+  right: 5px;
+  z-index: 999;
+  background: rgba(255,0,255,0.3);
+  padding: 2px;
+}
+
+/* BAD PRACTICE: Nav links styled as plain text with no visual cue they're clickable
+   BREAKS: Affordance, signifiers */
+nav a {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: #000000;
+  text-decoration: none;
+  display: block;
+  margin: 1px 0;
+  /* BAD PRACTICE: Hover changes color to almost the same black — invisible
+     BREAKS: Feedback, hover states */
+}
+nav a:hover { color: #111111; background: #0000ff; }
+
+/* ── KEYFRAME ANIMATIONS ────────────────────────────────────
+   BREAKS: Accessibility, focus, calm design                  */
+
+/* BAD PRACTICE: Strobing color flash — epilepsy risk
+   BREAKS: WCAG 2.3.1 */
+@keyframes flashColors {
+  0%   { background: #ff0000; }
+  20%  { background: #ff6600; }
+  40%  { background: #ff00ff; }
+  60%  { background: #0000ff; }
+  80%  { background: #00ffff; }
+  100% { background: #ff0000; }
+}
+
+/* BAD PRACTICE: Constant shake on important form labels
+   BREAKS: Legibility, user focus */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-8px) rotate(2deg); }
+  75%       { transform: translateX(8px) rotate(-2deg); }
+}
+
+/* BAD PRACTICE: Zoom-pulse on CTA button — nauseating
+   BREAKS: Calm design, cognitive load */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.4); }
+}
+
+/* BAD PRACTICE: Rainbow text cycling — unreadable, distraction
+   BREAKS: Text legibility, color meaning */
+@keyframes rainbow {
+  0%   { color: #ff0000; }
+  16%  { color: #ff8800; }
+  33%  { color: #ffff00; }
+  50%  { color: #00ff00; }
+  66%  { color: #0000ff; }
+  83%  { color: #8800ff; }
+  100% { color: #ff0000; }
+}
+
+/* BAD PRACTICE: Spinning marquee ticker
+   BREAKS: Readability, attention management */
+@keyframes marqueeScroll {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-200%); }
+}
+
+/* BAD PRACTICE: Floating random image that bounces around
+   BREAKS: Visual noise, distraction */
+@keyframes floatAround {
+  0%   { top: 10%;  left: 5%;  }
+  25%  { top: 60%;  left: 70%; }
+  50%  { top: 30%;  left: 40%; }
+  75%  { top: 80%;  left: 10%; }
+  100% { top: 10%;  left: 5%;  }
+}
+
+/* BAD PRACTICE: Blinking text — ancient bad web practice
+   BREAKS: WCAG 2.2.2 (Pause, Stop, Hide), readability */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* BAD PRACTICE: Rotating the entire section
+   BREAKS: Spatial reasoning, readability */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* BAD PRACTICE: Progress bar going backwards
+   BREAKS: Mental model of progress */
+@keyframes fakeProgress {
+  0%   { width: 90%; }
+  50%  { width: 10%; }
+  100% { width: 90%; }
+}
+
+/* ── MARQUEE TICKER ─────────────────────────────────────────
+   BREAKS: Readability, attention management                  */
+.ticker-wrap {
+  overflow: hidden;
+  background: #ff00ff;
+  padding: 6px 0;
+  /* BAD PRACTICE: Positioned in the middle of the page, not at top/bottom
+     BREAKS: Proximity, expected layout patterns */
+}
+.ticker {
+  white-space: nowrap;
+  animation: marqueeScroll 8s linear infinite;
+  font-family: 'Pacifico', cursive;
+  font-size: 22px;
+  /* BAD PRACTICE: Dark blue text on magenta — low contrast
+     BREAKS: Accessibility */
+  color: #000080;
+}
+
+/* ── MAIN CONTENT CONTAINER ─────────────────────────────────
+   BREAKS: Grid alignment, proximity, whitespace             */
+.main-container {
+  /* BAD PRACTICE: No max-width or centering — content sprawls
+     BREAKS: Line-length readability (max ~80 chars) */
+  padding: 0 2px;
+  position: relative;
+}
+
+/* BAD PRACTICE: Section titles use a different font every time
+   BREAKS: Typographic consistency */
+.section-title-1 { font-family: 'Pacifico', cursive;      font-size: 36px; color: #0000ff; }
+.section-title-2 { font-family: 'Satisfy', cursive;       font-size: 14px; color: #ff0000; }
+.section-title-3 { font-family: 'Rubik Bubbles', cursive; font-size: 28px; color: #ff00ff; }
+.section-title-4 { font-family: 'Press Start 2P', monospace; font-size: 10px; color: #008000; }
+.section-title-5 { font-family: 'Creepster', cursive;     font-size: 50px; color: #ffff00; text-shadow: 0 0 10px #ff0000; }
+
+/* ── BOOKING FORM CARD ──────────────────────────────────────
+   BREAKS: Card design, alignment, proximity, feedback        */
+.booking-card {
+  /* BAD PRACTICE: Positioned absolutely and overlaps the header
+     BREAKS: Proximity, z-index misuse */
+  position: relative;
+  margin-top: -20px;
+  /* BAD PRACTICE: Clashing neon orange background
+     BREAKS: Color theory */
+  background: #ff8800;
+  border: 8px dashed #0000ff;
+  padding: 30px 4px 10px 40px;
+  /* BAD PRACTICE: Card rotated slightly — disorienting
+     BREAKS: Alignment principle */
+  transform: rotate(2deg);
+  /* BAD PRACTICE: Huge drop shadow in the wrong color
+     BREAKS: Subtle skeuomorphism expectations */
+  box-shadow: -20px 20px 0 #ff00ff;
+  width: 90%;
+  z-index: 5;
+}
+
+/* BAD PRACTICE: Form labels are tiny and use a hard-to-read font
+   BREAKS: Form usability, accessibility (WCAG 1.3.1) */
+label {
+  font-family: 'Unlock', cursive;
+  font-size: 8px;
+  color: #0000ff;
+  /* BAD PRACTICE: Labels positioned BELOW their inputs (reversed)
+     BREAKS: Form convention, proximity — users won't know what field is what */
+  display: block;
+  margin-top: 4px;
+  animation: shake 1s infinite;
+}
+
+/* BAD PRACTICE: Inputs styled to look like disabled/read-only elements
+   BREAKS: Affordance — users won't know these are editable */
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select {
+  background: #cccccc;
+  border: none;
+  border-bottom: 1px dotted #999;
+  color: #888888;
+  font-family: 'Creepster', cursive;
+  font-size: 20px;
+  width: 40%;
+  /* BAD PRACTICE: Mismatched width and floated — creates layout chaos
+     BREAKS: Grid, alignment */
+  float: right;
+  margin-left: 100px;
+  cursor: not-allowed; /* BAD PRACTICE: not-allowed cursor on editable fields
+                          BREAKS: Affordance, signifier */
+  outline: 4px solid #ff0000; /* BAD PRACTICE: Red outline on every field always
+                                  BREAKS: Error state misuse */
+}
+
+/* BAD PRACTICE: Focus state makes input LESS visible
+   BREAKS: Accessibility (WCAG 2.4.7 — Focus Visible) */
+input:focus, select:focus {
+  outline: none;
+  background: #ff0000;
+  color: #ff0000; /* same color text as background — invisible text while typing */
+}
+
+/* ── BUTTONS ────────────────────────────────────────────────
+   BREAKS: Affordance, Fitts's Law, feedback, mental models   */
+
+/* BAD PRACTICE: The real submit button is tiny and hidden in the corner
+   BREAKS: Primary action visibility, CTA best practices */
+.btn-real-submit {
+  font-size: 6px;
+  padding: 1px 2px;
+  background: #808080;
+  color: #999999;
+  border: none;
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  cursor: pointer;
+  font-family: 'Comic Neue', cursive;
+}
+
+/* BAD PRACTICE: The big flashy button does NOT submit — it navigates away
+   BREAKS: Affordance, predictability, error prevention */
+.btn-fake-big {
+  font-size: 32px;
+  padding: 20px 60px;
+  /* BAD PRACTICE: CTA is neon magenta — eye-burning
+     BREAKS: Color theory */
+  background: #ff00ff;
+  color: #ffff00;
+  border: 6px solid #00ff00;
+  font-family: 'Orbitron', monospace;
+  cursor: pointer;
+  animation: pulse 0.5s infinite;
+  display: block;
+  margin: 10px auto;
+  /* BAD PRACTICE: Button text is misleading ("CANCEL" does confirm)
+     BREAKS: Label clarity, user expectation */
+}
+
+/* BAD PRACTICE: Danger-red button labelled "CONFIRM" — wrong color mapping
+   BREAKS: Color semantics (red = danger/stop, not confirmation) */
+.btn-confirm-red {
+  background: #ff0000;
+  color: #ffffff;
+  font-size: 18px;
+  padding: 10px 20px;
+  border: none;
+  font-family: 'Satisfy', cursive;
+  cursor: pointer;
+  margin: 5px 50px; /* BAD PRACTICE: Inconsistent, asymmetric margin
+                       BREAKS: Alignment, consistency */
+}
+
+/* BAD PRACTICE: "BACK" button styled identically to "NEXT" button
+   BREAKS: Visual differentiation, hierarchy between primary/secondary actions */
+.btn-back, .btn-next {
+  background: #00ff00;
+  color: #ff0000;
+  font-size: 24px;
+  padding: 15px;
+  border: 3px solid #0000ff;
+  font-family: 'Press Start 2P', monospace;
+  display: inline-block;
+  cursor: pointer;
+  /* BAD PRACTICE: Both buttons placed far apart with no visual grouping
+     BREAKS: Proximity principle */
+  margin: 0 200px;
+}
+
+/* ── RESULTS / FLIGHT CARDS ─────────────────────────────────
+   BREAKS: Card hierarchy, grouping, scanability              */
+.flight-results {
+  display: flex;
+  flex-wrap: wrap;
+  /* BAD PRACTICE: Random gap sizes between cards
+     BREAKS: Grid alignment, consistent spacing */
+  gap: 50px 3px;
+  padding: 20px 5px;
+}
+
+/* BAD PRACTICE: Each flight card has a different background color
+   BREAKS: Visual consistency, grouping */
+.flight-card:nth-child(1) { background: #ff6600; }
+.flight-card:nth-child(2) { background: #00ffff; }
+.flight-card:nth-child(3) { background: #ff0066; }
+.flight-card:nth-child(4) { background: #ccff00; }
+.flight-card:nth-child(5) { background: #6600ff; color: #ffffff; }
+
+.flight-card {
+  border: 5px dotted #ff00ff;
+  padding: 10px;
+  width: 200px;
+  /* BAD PRACTICE: Cards randomly rotated at different angles
+     BREAKS: Grid system, alignment */
+  transform: rotate(var(--rot, 0deg));
+  font-family: 'Creepster', cursive;
+  font-size: 14px;
+  position: relative;
+  overflow: visible;
+}
+
+/* BAD PRACTICE: Price displayed in tiny faded text; airline name is huge
+   BREAKS: Visual hierarchy — most important info (price) is hardest to read */
+.flight-price {
+  font-size: 8px;
+  color: rgba(0,0,0,0.2);
+  font-family: 'Comic Neue', cursive;
+}
+.flight-airline {
+  font-size: 36px;
+  font-family: 'Pacifico', cursive;
+  animation: rainbow 1s infinite;
+}
+
+/* BAD PRACTICE: "Select Flight" button is styled like a warning/error badge
+   BREAKS: Button semantics, affordance */
+.btn-select-flight {
+  background: #ff0000;
+  color: #ffff00;
+  font-size: 9px;
+  border: 3px solid #00ff00;
+  padding: 3px;
+  cursor: pointer;
+  width: 100%;
+  font-family: 'Press Start 2P', monospace;
+  /* BAD PRACTICE: Button text uppercase, tiny, and cramped
+     BREAKS: Legibility, touch target size */
+}
+
+/* ── FLOATING DECORATIVE IMAGE ──────────────────────────────
+   BREAKS: Attention, cognitive load, focus                   */
+.floating-img {
+  position: fixed;
+  /* BAD PRACTICE: Decorative image floats over interactive content
+     BREAKS: Layering, interaction reachability */
+  z-index: 900;
+  width: 120px;
+  opacity: 0.85;
+  pointer-events: none;
+  animation: floatAround 10s linear infinite;
+}
+
+/* ── OVERLAPPING ELEMENTS ───────────────────────────────────
+   BREAKS: Proximity, readability, layering                   */
+.overlap-box {
+  position: absolute;
+  background: rgba(255, 0, 255, 0.7);
+  padding: 10px;
+  font-size: 30px;
+  font-family: 'Pacifico', cursive;
+  color: #00ff00;
+  /* BAD PRACTICE: Overlapping the booking form
+     BREAKS: Readability, layer separation */
+  top: 120px;
+  left: 30px;
+  z-index: 10;
+  transform: rotate(-10deg);
+  border: 4px solid #ffff00;
+  animation: blink 0.5s infinite;
+}
+
+/* ── POPUP / MODAL ──────────────────────────────────────────
+   BREAKS: User control, freedom, distraction                 */
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  /* BAD PRACTICE: Semi-transparent overlay blocks page but lets you see content
+     BREAKS: Modal focus — not fully blocking */
+  background: rgba(255, 0, 255, 0.5);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.popup-overlay.hidden { display: none; }
+
+.popup-box {
+  background: #ffff00;
+  border: 10px solid #ff0000;
+  padding: 20px;
+  max-width: 400px;
+  text-align: center;
+  /* BAD PRACTICE: Popup has no close [X] button — users must interact
+     BREAKS: User control and freedom (Nielsen Heuristic #3) */
+  font-family: 'Creepster', cursive;
+  font-size: 22px;
+  color: #ff0000;
+  animation: shake 0.5s infinite;
+  position: relative;
+}
+
+/* BAD PRACTICE: Close button labelled "ACCEPT ALL COOKIES & AGREE" hides the real dismiss
+   BREAKS: Honest labeling, deceptive patterns */
+.popup-close-fake {
+  display: block;
+  background: #0000ff;
+  color: #ffff00;
+  font-size: 10px;
+  padding: 5px;
+  border: none;
+  cursor: pointer;
+  margin: 5px auto 0;
+  font-family: 'Press Start 2P', monospace;
+  width: 80%;
+}
+/* BAD PRACTICE: Actual dismiss is styled as a tiny grey link below
+   BREAKS: Deceptive design pattern */
+.popup-close-real {
+  font-size: 7px;
+  color: #aaaaaa;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-top: 3px;
+  text-decoration: underline;
+  font-family: 'Comic Neue', cursive;
+}
+
+/* ── PROGRESS BAR ───────────────────────────────────────────
+   BREAKS: Feedback accuracy, mental model                    */
+.progress-container {
+  background: #333;
+  height: 20px;
+  margin: 10px 0;
+  overflow: hidden;
+  border: 3px solid #ff00ff;
+}
+/* BAD PRACTICE: Progress bar oscillates back and forth — gives no real info
+   BREAKS: Progress indication, system status visibility */
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ff0000, #00ff00, #0000ff);
+  animation: fakeProgress 3s ease-in-out infinite;
+}
+
+/* ── SPINNING SECTION ───────────────────────────────────────
+   BREAKS: Readability, spatial stability                     */
+.spinning-section {
+  /* BAD PRACTICE: Entire FAQ section slowly spins
+     BREAKS: Readability, disorientation */
+  animation: spin 20s linear infinite;
+  width: 300px;
+  margin: 20px auto;
+  background: #00ffff;
+  padding: 10px;
+  border: 3px solid #ff00ff;
+  text-align: center;
+  font-family: 'Rubik Bubbles', cursive;
+  color: #ff0000;
+}
+
+/* ── BLINKING IMPORTANT NOTICE ──────────────────────────────
+   BREAKS: WCAG 2.2.2, readability                           */
+.blink-notice {
+  animation: blink 0.4s infinite;
+  background: #ff0000;
+  color: #00ff00;
+  font-size: 28px;
+  font-family: 'Orbitron', monospace;
+  padding: 10px;
+  text-align: center;
+  /* BAD PRACTICE: Notice has the same color as error states
+     BREAKS: Color semantic consistency */
+}
+
+/* ── FORM SECTION LAYOUT ────────────────────────────────────
+   BREAKS: Proximity, grouping, consistent spacing            */
+.form-row {
+  /* BAD PRACTICE: Random padding on each row — no grid system
+     BREAKS: Alignment, consistency */
+  padding: 15px 0 2px 80px;
+  position: relative;
+  clear: both;
+}
+
+/* BAD PRACTICE: Required field indicator is a random emoji, not a standard asterisk
+   BREAKS: Conventions, accessibility */
+.required-marker {
+  color: #0000ff;
+  font-size: 20px;
+}
+
+/* ── SEAT SELECTION ─────────────────────────────────────────
+   BREAKS: Spatial mapping, color coding                      */
+.seat-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 10px;
+  background: #0000ff;
+  width: fit-content;
+  /* BAD PRACTICE: Seat map not centered or aligned with anything
+     BREAKS: Proximity, visual grouping */
+  margin-left: 200px;
+}
+
+/* BAD PRACTICE: All seats look the same — no differentiation between taken/available
+   BREAKS: Status visibility, color coding */
+.seat {
+  width: 25px;
+  height: 25px;
+  background: #ff0000;
+  border: 1px solid #ffff00;
+  cursor: pointer;
+  font-size: 5px;
+  color: #ff0000; /* same as bg — invisible label
+                     BREAKS: Text contrast */
+  font-family: 'Press Start 2P', monospace;
+}
+/* BAD PRACTICE: Hover makes the seat look "taken" (grey)
+   BREAKS: Interaction model — hover should feel inviting, not rejected */
+.seat:hover { background: #888888; }
+
+/* BAD PRACTICE: "Selected" seat is same color as "available" but slightly different shade
+   BREAKS: State differentiation */
+.seat.selected { background: #ee0000; }
+
+/* ── FOOTER ─────────────────────────────────────────────────
+   BREAKS: Information architecture, accessibility            */
+footer {
+  /* BAD PRACTICE: Footer has the same neon green as the body
+     BREAKS: Section separation, visual hierarchy */
+  background: #00ff00;
+  color: #00ff00; /* invisible text — same color as background
+                     BREAKS: Accessibility */
+  font-size: 6px;
+  padding: 2px;
+  text-align: justify;
+  font-family: 'Orbitron', monospace;
+  /* BAD PRACTICE: Footer positioned in the middle of the viewport sometimes
+     BREAKS: Layout, expected placement */
+}
+
+/* ── TOOLTIP CONFUSION ──────────────────────────────────────
+   BREAKS: Tooltip purpose, proximity                         */
+.confusing-tooltip {
+  position: relative;
+  display: inline-block;
+}
+.confusing-tooltip .tip {
+  /* BAD PRACTICE: Tooltip appears far away from its trigger
+     BREAKS: Proximity — Gestalt principle */
+  position: fixed;
+  top: 50%;
+  left: 0;
+  background: #ff00ff;
+  color: #00ff00;
+  font-size: 8px;
+  padding: 2px 5px;
+  white-space: nowrap;
+  display: none;
+  z-index: 9998;
+  font-family: 'Comic Neue', cursive;
+}
+.confusing-tooltip:hover .tip { display: block; }
+
+/* ── RESPONSIVE BREAKAGES ───────────────────────────────────
+   BREAKS: Responsive design — things get WORSE on mobile     */
+@media (max-width: 768px) {
+  /* BAD PRACTICE: Mobile layout makes font larger than desktop (inverse scaling)
+     BREAKS: Responsive typography hierarchy */
+  body { font-size: 20px; }
+  /* BAD PRACTICE: Booking card overflows viewport on mobile
+     BREAKS: Mobile-first design */
+  .booking-card { width: 200%; }
+}
+
+/* BAD PRACTICE: Print stylesheet makes page black on black
+   BREAKS: Print accessibility */
+@media print {
+  body { background: black; color: black; }
+}
