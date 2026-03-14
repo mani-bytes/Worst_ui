@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Disaster Flight Booking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Violates visual hierarchy -->
+<h1 class="title">✈ Flight Booking ✈</h1>
+
+<!-- Bad navigation -->
+<div class="menu">
+
+<button onclick="wrong()">Home</button>
+<button onclick="deleteStuff()">Flights</button>
+<button onclick="fakeError()">Book</button>
+<button onclick="buyPotato()">Weather</button>
+<button onclick="popup()">Important Button</button>
+
+</div>
+
+<!-- Random images placed badly -->
+<img class="plane1" src="">
+<img class="plane2" src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Airplane_silhouette.png">
+
+<!-- Terrible booking form -->
+<div class="form">
+
+<label>Passenger</label>
+<input type="text">
+
+<label>Destination</label>
+<input type="text">
+
+<label>Date</label>
+<input type="date">
+
+<button onclick="fakeLoading()">Search</button>
+<button onclick="logout()">Confirm</button>
+
+</div>
+
+<!-- Random floating button -->
+<button id="escape">CLICK FIRST</button>
+
+<!-- Fake advertisement -->
+<div class="ad">
+<h2>BUY 1 FLIGHT GET 1 Ticket free</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Potato.jpg" width="150">
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
